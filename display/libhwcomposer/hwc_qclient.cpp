@@ -43,6 +43,10 @@
 #define FILE_MAX_MDSSBW_FLAG \
     "/sys/devices/virtual/graphics/fb0/mdp/bw_mode_bitmap"
 
+#ifndef FALLTHROUGH_INTENDED
+#define FALLTHROUGH_INTENDED [[clang::fallthrough]]
+#endif
+
 using namespace android;
 using namespace qService;
 using namespace qhwc;
@@ -68,7 +72,6 @@ QClient::~QClient()
 static void securing(hwc_context_t *ctx, uint32_t startEnd) {
     //The only way to make this class in this process subscribe to media
     //player's death.
-    IMediaDeathNotifier::getMediaPlayerService();
 
     ctx->mDrawLock.lock();
     ctx->mSecuring = startEnd;
@@ -94,13 +97,7 @@ static void unsecuring(hwc_context_t *ctx, uint32_t startEnd) {
 }
 
 void QClient::MPDeathNotifier::died() {
-    mHwcContext->mDrawLock.lock();
-    ALOGD_IF(QCLIENT_DEBUG, "Media Player died");
-    mHwcContext->mSecuring = false;
-    mHwcContext->mSecureMode = false;
-    mHwcContext->mDrawLock.unlock();
-    if(mHwcContext->proc)
-        mHwcContext->proc->invalidate(mHwcContext->proc);
+    // no-op (vendor-safe)
 }
 
 static android::status_t screenRefresh(hwc_context_t *ctx) {

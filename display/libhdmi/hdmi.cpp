@@ -185,7 +185,7 @@ void HDMIDisplay::readCEUnderscanInfo()
     } else {
         len = read(hdmiScanInfoFile, scanInfo, sizeof(scanInfo)-1);
         ALOGD("%s: Scan Info string: %s length = %ld",
-                __FUNCTION__, scanInfo, (long)len);
+                 __FUNCTION__, scanInfo, (long)len);
         if (len <= 0) {
             close(hdmiScanInfoFile);
             ALOGE("%s: Scan Info file empty", __FUNCTION__);

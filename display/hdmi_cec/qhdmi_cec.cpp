@@ -267,12 +267,12 @@ static int cec_send_message(const struct hdmi_cec_device* dev,
             return HDMI_RESULT_BUSY;
         } else {
             return HDMI_RESULT_FAIL;
-            ALOGE("%s: Failed to send CEC message err: %ld - %s",
-                   __FUNCTION__, (long)err, ...)
+            ALOGE("%s: Failed to send CEC message err: %zd - %s",
+                    __FUNCTION__, err, strerror(int(-err)));
         }
     } else {
-        ALOGD_IF(DEBUG, "%s: Sent CEC message - %ld bytes written",
-                __FUNCTION__, (long)bytes_written);
+        ALOGD_IF(DEBUG, "%s: Sent CEC message - %zd bytes written",
+                __FUNCTION__, err);
         return HDMI_RESULT_SUCCESS;
     }
 }

@@ -1,20 +1,13 @@
-#Common headers
 display_top := $(call my-dir)
 
-#Common headers
-common_includes := $(display_top)/libgralloc
-common_includes += $(display_top)/liboverlay
-common_includes += $(display_top)/libcopybit
-common_includes += $(display_top)/libqdutils
-common_includes += $(display_top)/libhwcomposer
-common_includes += $(display_top)/libhdmi
-common_includes += $(display_top)/libqservice
-common_includes += $(display_top)/include
-
-common_header_export_path := qcom/display
+ifeq ($(TARGET_USES_POST_PROCESSING),true)
+    common_flags     += -DUSES_POST_PROCESSING
+endif
 
 #Common libraries external to display HAL
 common_libs := liblog libutils libcutils libhardware
+
+common_includes += $(TOP)/frameworks/native/opengl/include
 
 #Common C flags
 common_flags := -DDEBUG_CALC_FPS -Wno-missing-field-initializers
@@ -38,8 +31,22 @@ ifeq ($(TARGET_USES_QCOM_BSP),true)
     common_flags += -DQTI_BSP
 endif
 
-common_flags += -isystem $(TARGET_OUT_HEADERS)/qcom/display
+common_includes += \
+    $(TOP)/hardware/libhardware/include \
+    hardware/libhardware/include
 
 ifneq ($(call is-platform-sdk-version-at-least,18),true)
     common_flags += -DANDROID_JELLYBEAN_MR1=1
 endif
+
+# build-fix include paths
+common_includes += $(TOP)/frameworks/native/opengl/include
+common_includes += frameworks/native/opengl/include
+common_includes += $(TOP)/frameworks/native/include
+common_includes += frameworks/native/include
+common_includes += $(TOP)/system/core/include
+common_includes += system/core/include
+common_includes += $(TOP)/system/core/libutils/include
+common_includes += system/core/libutils/include
+common_includes += $(TOP)/hardware/libhardware/include
+common_includes += hardware/libhardware/include
