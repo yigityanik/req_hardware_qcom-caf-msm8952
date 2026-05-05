@@ -2,7 +2,7 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
 # ---------------------------------------------------------------------------------
-# 				Common definitons
+# Common definitons
 # ---------------------------------------------------------------------------------
 
 libmm-venc-def := -g -O3 -Dlrintf=_ffix_r
@@ -60,11 +60,14 @@ libmm-venc-inc      += $(call project-path-for,qcom-media)/mm-core/inc
 libmm-venc-inc      += $(call project-path-for,qcom-media)/libstagefrighthw
 libmm-venc-inc      += $(TARGET_OUT_HEADERS)/adreno
 libmm-venc-inc      += frameworks/native/include/media/hardware
-ifeq ($(call is-platform-sdk-version-at-least,27),true) #O_MR1
+libmm-venc-inc      += hardware/qcom-caf/msm8952/display/libgralloc
+
+ifeq ($(call is-platform-sdk-version-at-least,27),true)
 libmm-venc-inc      += frameworks/native/libs/nativewindow/include
 libmm-venc-inc      += frameworks/native/libs/arect/include
 libmm-venc-inc      += frameworks/native/libs/nativebase/include
 endif
+
 libmm-venc-inc      += frameworks/native/libs/nativewindow/include/
 libmm-venc-inc      += frameworks/native/libs/arect/include/
 libmm-venc-inc      += frameworks/native/libs/nativebase/include
@@ -72,7 +75,7 @@ libmm-venc-inc      += $(call project-path-for,qcom-media)/libc2dcolorconvert
 libmm-venc-inc      += frameworks/av/include/media/stagefright
 
 # ---------------------------------------------------------------------------------
-# 			Make the Shared library (libOmxVenc)
+# Make the Shared library (libOmxVenc)
 # ---------------------------------------------------------------------------------
 
 include $(CLEAR_VARS)
@@ -92,7 +95,6 @@ LOCAL_SHARED_LIBRARIES += libqdMetaData
 LOCAL_STATIC_LIBRARIES    := libOmxVidcCommon
 
 LOCAL_HEADER_LIBRARIES    := media_plugin_headers
-
 LOCAL_HEADER_LIBRARIES    += display_headers generated_kernel_headers
 
 LOCAL_SRC_FILES   := src/omx_video_base.cpp
@@ -107,7 +109,7 @@ ifneq "$(wildcard $(QCPATH) )" ""
 
 ifeq ($(call is-board-platform-in-list, $(TARGETS_THAT_NEED_SW_VENC_MPEG4)),true)
 # ---------------------------------------------------------------------------------
-# 			Make the Shared library (libOmxSwVencMpeg4)
+# Make the Shared library (libOmxSwVencMpeg4)
 # ---------------------------------------------------------------------------------
 
 include $(CLEAR_VARS)
@@ -115,7 +117,6 @@ include $(CLEAR_VARS)
 libmm-venc-inc      += $(TARGET_OUT_HEADERS)/mm-video/swvenc
 
 LOCAL_MODULE                    := libOmxSwVencMpeg4
-
 LOCAL_MODULE_TAGS               := optional
 LOCAL_VENDOR_MODULE             := true
 LOCAL_CFLAGS                    := $(libmm-venc-def)
@@ -140,5 +141,5 @@ endif
 endif
 
 # ---------------------------------------------------------------------------------
-# 					END
+# END
 # ---------------------------------------------------------------------------------

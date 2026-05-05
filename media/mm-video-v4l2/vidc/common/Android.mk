@@ -4,7 +4,7 @@ include $(CLEAR_VARS)
 LOCAL_PATH:= $(ROOT_DIR)
 
 # ---------------------------------------------------------------------------------
-# 				Common definitons
+# Common definitons
 # ---------------------------------------------------------------------------------
 
 libmm-vidc-def := -g -O3 -Dlrintf=_ffix_r
@@ -17,13 +17,14 @@ libmm-vidc-def += -Werror
 libmm-vidc-def += -D_ANDROID_ICS_
 
 # ---------------------------------------------------------------------------------
-# 			Make the Shared library (libOmxVidcCommon)
+# Make the Shared library (libOmxVidcCommon)
 # ---------------------------------------------------------------------------------
 
 libmm-vidc-inc      := $(LOCAL_PATH)/inc
 libmm-vidc-inc      += $(TOP)/$(call project-path-for,qcom-media)/mm-core/inc
 libmm-vidc-inc      += $(TOP)/$(call project-path-for,qcom-media)/libc2dcolorconvert
 libmm-vidc-inc      += $(TOP)/frameworks/av/include/media/stagefright
+libmm-vidc-inc      += hardware/qcom-caf/msm8952/display/libgralloc
 
 LOCAL_MODULE                    := libOmxVidcCommon
 LOCAL_VENDOR_MODULE             := true
@@ -42,5 +43,5 @@ LOCAL_SRC_FILES   += src/vidc_color_converter.cpp
 include $(BUILD_STATIC_LIBRARY)
 
 # ---------------------------------------------------------------------------------
-# 					END
+# END
 # ---------------------------------------------------------------------------------

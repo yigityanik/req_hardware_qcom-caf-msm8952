@@ -9,6 +9,8 @@ LOCAL_SHARED_LIBRARIES        := $(common_libs) libqdutils libmemalloc \
                                  libsync libdl
 LOCAL_CFLAGS                  := $(common_flags) -DLOG_TAG=\"qdoverlay\"
 LOCAL_HEADER_LIBRARIES        := display_headers generated_kernel_headers
+LOCAL_C_INCLUDES += \
+    $(LOCAL_PATH)/../libgralloc
 LOCAL_SRC_FILES := \
       overlay.cpp \
       overlayUtils.cpp \

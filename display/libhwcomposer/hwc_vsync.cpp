@@ -19,8 +19,9 @@
  */
 
 #include <cutils/properties.h>
+#ifdef TARGET_HAS_BFQIO
 #include <bfqio/bfqio.h>
-#include <utils/Log.h>
+#endif
 #include <fcntl.h>
 #include <sys/ioctl.h>
 #include <linux/msm_mdp.h>
@@ -133,7 +134,9 @@ static void *vsync_loop(void *param)
     if (sched_setscheduler(gettid(), SCHED_FIFO, &sched_param) != 0) {
         ALOGE("Couldn't set SCHED_FIFO for hwc_vsync");
     }
+    #ifdef TARGET_HAS_BFQIO
     android_set_rt_ioprio(0, 1);
+    #endif
 
     char vdata[MAX_DATA];
     //Number of physical displays
